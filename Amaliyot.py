@@ -30,6 +30,9 @@ class Rentcompany:
                 new_car.carname=new_carname
                 new_car.carnomer=new_carnomer
                 new_car.dayprice=new_dayprice
+
+    def view_balans(self):
+        print(f"company balansi: {self.balans} so'm")
 rentcompany=Rentcompany("Rentcompany",)
 class User:
     def __init__(self,username,day,tolov,jami,car:Car):
@@ -80,13 +83,15 @@ class User:
 user = User(" ",0,0,0,0)
 def menejercar(rentcampany:Rentcompany):
     while True:
-        kod= input(" 1.add_car\n 2.view_car\n 3.edit_car\n 4.break")
+        kod= input(" 1.add_car\n 2.view_car\n 3.edit_car\n 4.view_balans\n 5.break")
         if kod=="1":
             rentcampany.add_car()
         elif kod=="2":
             rentcampany.view_car()
         elif kod=="3":
             rentcampany.edit_car()
+        elif kod=="4":
+            rentcampany.view_balans()
         else:
             break
 def menejeruser(user:User,):
@@ -102,7 +107,7 @@ def menejeruser(user:User,):
             user.rent_stop(rentcompany)
         else:
             break
-# menejeruser(user)
+menejeruser(user)
 
 
 
